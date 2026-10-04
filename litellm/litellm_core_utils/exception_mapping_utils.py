@@ -2271,6 +2271,7 @@ def exception_type(  # type: ignore
                 or custom_llm_provider == "text-completion-openai"
                 or custom_llm_provider == "custom_openai"
                 or custom_llm_provider in litellm.openai_compatible_providers
+                or custom_llm_provider == "clinepass"
                 or custom_llm_provider == "mistral"
             ):
                 _map_openai_exception(
