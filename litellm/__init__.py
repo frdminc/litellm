@@ -754,6 +754,7 @@ hyperbolic_models: Set[str] = set()
 black_forest_labs_models: Set[str] = set()
 recraft_models: Set[str] = set()
 cometapi_models: Set[str] = set()
+clinepass_models: Set[str] = set()
 oci_models: Set[str] = set()
 vercel_ai_gateway_models: Set[str] = set()
 edenai_models: Set[str] = set()
@@ -947,6 +948,7 @@ def _provider_model_sets() -> Mapping[str, set[str]]:  # mutable-ok: live provid
             "black_forest_labs": black_forest_labs_models,
             "recraft": recraft_models,
             "cometapi": cometapi_models,
+            "clinepass": clinepass_models,
             "oci": oci_models,
             "volcengine": volcengine_models,
             "wandb": wandb_models,
@@ -1292,6 +1294,7 @@ def _known_models() -> frozenset[str]:
         | black_forest_labs_models
         | recraft_models
         | cometapi_models
+        | clinepass_models
         | oci_models
         | heroku_models
         | vercel_ai_gateway_models
@@ -1444,6 +1447,7 @@ def _build_models_by_provider() -> dict[str, Collection[str]]:
         "black_forest_labs": black_forest_labs_models,
         "recraft": recraft_models,
         "cometapi": cometapi_models,
+        "clinepass": clinepass_models,
         "oci": oci_models,
         "volcengine": volcengine_models,
         "wandb": wandb_models,
@@ -2414,6 +2418,9 @@ if TYPE_CHECKING:
     )
     from .llms.heroku.chat.transformation import HerokuChatConfig as HerokuChatConfig
     from .llms.cometapi.chat.transformation import CometAPIConfig as CometAPIConfig
+    from .llms.clinepass.chat.transformation import (
+        ClinePassConfig as ClinePassConfig,
+    )
     from .llms.azure.chat.gpt_transformation import (
         AzureOpenAIConfig as AzureOpenAIConfig,
     )

@@ -535,6 +535,7 @@ LAZY_ATTRIBUTES: Final[Mapping[str, Mapping[str, tuple[str, str]]]] = MappingPro
                 ),
                 "HerokuChatConfig": (".llms.heroku.chat.transformation", "HerokuChatConfig"),
                 "CometAPIConfig": (".llms.cometapi.chat.transformation", "CometAPIConfig"),
+                "ClinePassConfig": (".llms.clinepass.chat.transformation", "ClinePassConfig"),
                 "AzureOpenAIConfig": (".llms.azure.chat.gpt_transformation", "AzureOpenAIConfig"),
                 "AzureOpenAIGPT5Config": (".llms.azure.chat.gpt_reasoning_transformation", "AzureOpenAIGPT5Config"),
                 "AzureOpenAITextConfig": (".llms.azure.completion.transformation", "AzureOpenAITextConfig"),

@@ -20204,6 +20204,10 @@
         "source": "https://developers.cloudflare.com/workers-ai/models/clairic/",
         "supports_vision": true
     },
+    "clinepass/deepseek-v4-flash": {
+        "litellm_provider": "clinepass",
+        "mode": "chat"
+    },
     "cloudflare/@cf/meta/llama-2-7b-chat-fp16": {
         "input_cost_per_token": 1.923e-06,
         "litellm_provider": "cloudflare",

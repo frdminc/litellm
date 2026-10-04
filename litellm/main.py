@@ -4613,6 +4613,7 @@ _COMPLETION_ROUTE_STAGES: Final[tuple[_CompletionRouteStage, ...]] = (
             "ollama_chat": _complete_with_provider_config,
             "triton": _complete_with_provider_config,
             "cloudflare": _complete_with_provider_config,
+            "clinepass": _complete_with_provider_config,
         }
     ),
     _route_when(_routes_to_petals, _complete_petals),
@@ -7507,6 +7508,10 @@ def adapter_completion(*, adapter_id: str, **kwargs: object) -> BaseModel | Adap
 
 
 def moderation(input: str, model: str | None = None, api_key: str | None = None, **kwargs) -> OpenAIModerationResponse:
+    custom_llm_provider = kwargs.get("custom_llm_provider")
+    litellm.ClinePassConfig.validate_moderation(
+        model=model, custom_llm_provider=custom_llm_provider if isinstance(custom_llm_provider, str) else None
+    )
     static_api_key: Final = api_key or litellm.api_key or litellm.openai_key or get_secret_str("OPENAI_API_KEY")
     api_base: Final = kwargs.get("api_base", None)
 
@@ -7551,6 +7556,7 @@ async def amoderation(
 ) -> OpenAIModerationResponse:
     from openai import AsyncOpenAI
 
+    litellm.ClinePassConfig.validate_moderation(model=model, custom_llm_provider=custom_llm_provider)
     optional_params: Final = GenericLiteLLMParams.model_validate(kwargs)
     litellm_logging_obj: Final[LiteLLMLoggingObj | None] = kwargs.get("litellm_logging_obj", None)
     (model, custom_llm_provider, _dynamic_api_key, _dynamic_api_base) = _moderation_provider_route(
