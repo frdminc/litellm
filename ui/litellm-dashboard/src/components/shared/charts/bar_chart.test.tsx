@@ -20,6 +20,7 @@ describe("BarChart", () => {
     expect(fills).toEqual(new Set(["var(--color-green-500, #22c55e)", "var(--color-red-500, #ef4444)"]));
   });
 
+<<<<<<< HEAD
   it("renders the No data placeholder instead of a chart when data is empty", () => {
     const { container, getByText } = render(<BarChart data={[]} index="date" categories={["passed"]} />);
 
@@ -27,6 +28,16 @@ describe("BarChart", () => {
     expect(container.querySelector('[data-slot="chart"]')).toBeNull();
   });
 
+||||||| 5d4c4d0fce
+=======
+  it("renders the No data placeholder instead of a chart when data is empty", () => {
+    const { container } = render(<BarChart data={[]} index="date" categories={["passed"]} />);
+
+    expect(screen.getByText("No data")).toBeInTheDocument();
+    expect(container.querySelector('[data-slot="chart"]')).toBeNull();
+  });
+
+>>>>>>> upstream/main
   it("falls back to the tremor default color cycle when no colors are passed", () => {
     const { container } = render(<BarChart data={data} index="date" categories={["passed", "blocked"]} />);
 
