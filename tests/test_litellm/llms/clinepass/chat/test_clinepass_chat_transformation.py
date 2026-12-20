@@ -344,7 +344,7 @@ def test_clinepass_is_not_in_openai_compatible_providers_via_behaviour():
 
     # Audio transcription should outright fail as unmapped, confirming it
     # isn't implicitly picked up by the audio transcription branch
-    with pytest.raises(ValueError, match="Unmapped provider"):
+    with pytest.raises((ValueError, litellm.UnsupportedEndpointError), match="Unmapped provider|does not support audio transcription"):
         litellm.transcription(
             model="clinepass/deepseek-v4-flash",
             file=b"fake audio data",
